@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AFPA — America First. Politics After. A nonpartisan civic intelligence platform for understanding representatives, votes, legislation, meetings, and policy alignment." />
+  <meta name="theme-color" content="#0b1324" />
+  <title>AFPA — America First. Politics After.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="AFPA home">
+      <span class="brand-mark">A</span>
+      <span><strong>AFPA</strong><small>America First. Politics After.</small></span>
+    </a>
+    <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav" class="main-nav">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#representatives">Representatives</a>
+      <a href="#issues">Issues</a>
+      <a href="#meetings">Meetings</a>
+      <a href="#match">Policy Match</a>
+    </nav>
+    <button id="openLocation" class="ghost-btn location-btn">📍 <span id="locationLabel">Alabama Demo</span></button>
+  </header>
+
+  <main>
+    <section id="home" class="hero section-pad">
+      <div class="hero-copy">
+        <p class="eyebrow">CIVIC INTELLIGENCE WITHOUT THE PARTY FILTER</p>
+        <h1>Know who represents you.<br><span>Know what they’re doing.</span></h1>
+        <p class="hero-sub">AFPA brings representatives, legislation, voting records, local hearings, public meetings, and policy alignment into one understandable local feed.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#match">Find your policy match</a>
+          <a class="secondary-btn" href="#dashboard">Explore the demo</a>
+        </div>
+        <div class="trust-row">
+          <span>✓ Policy before party</span>
+          <span>✓ Source-first summaries</span>
+          <span>✓ Federal → local</span>
+        </div>
+      </div>
+      <div class="hero-panel card">
+        <div class="panel-top">
+          <div><span class="live-dot"></span> YOUR CIVIC FEED</div>
+          <span class="chip">Etowah County demo</span>
+        </div>
+        <div class="stat-grid">
+          <article><strong>3</strong><span>Upcoming votes</span></article>
+          <article><strong>2</strong><span>Public hearings</span></article>
+          <article><strong>5</strong><span>Active bills</span></article>
+          <article><strong>6</strong><span>Officials tracked</span></article>
+        </div>
+        <div class="feed-mini">
+          <div class="feed-item"><span class="date-box"><b>AUG</b>31</span><div><b>County Commission</b><small>Rezoning hearing · 6:00 PM</small></div><span class="arrow">›</span></div>
+          <div class="feed-item"><span class="date-box"><b>SEP</b>02</span><div><b>School Board</b><small>FY2027 budget hearing · 5:30 PM</small></div><span class="arrow">›</span></div>
+          <div class="feed-item"><span class="date-box"><b>SEP</b>07</span><div><b>City Council</b><small>Infrastructure vote · 6:00 PM</small></div><span class="arrow">›</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section-pad section-alt">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR GOVERNMENT AT A GLANCE</p><h2>What’s happening where you live?</h2></div>
+        <button class="text-btn" id="refreshDemo">Refresh demo feed ↻</button>
+      </div>
+      <div class="dashboard-grid">
+        <article class="metric-card card"><span class="metric-icon">✓</span><div><strong id="metricVotes">3</strong><span>Votes this week</span></div><small>State + local</small></article>
+        <article class="metric-card card"><span class="metric-icon">◉</span><div><strong id="metricHearings">2</strong><span>Public hearings</span></div><small>Open to residents</small></article>
+        <article class="metric-card card"><span class="metric-icon">▤</span><div><strong id="metricBills">5</strong><span>Bills affecting you</span></div><small>Federal + state</small></article>
+        <article class="metric-card card"><span class="metric-icon">⌂</span><div><strong>6</strong><span>Your officials</span></div><small>Federal → local</small></article>
+      </div>
+      <div class="two-col">
+        <article class="card activity-card">
+          <div class="card-title-row"><h3>Coming up near you</h3><a href="#meetings">View all</a></div>
+          <div id="upcomingList"></div>
+        </article>
+        <article class="card impact-card">
+          <div class="card-title-row"><h3>Issues moving now</h3><a href="#issues">Explore issues</a></div>
+          <div id="impactList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="representatives" class="section-pad">
+      <div class="section-heading stacked-mobile">
+        <div><p class="eyebrow">REPRESENTATION</p><h2>Your officials, without the noise.</h2><p class="section-copy">Start with what they can control, what they’ve voted on, and what they’re working on. Party labels are hidden until you choose to reveal them.</p></div>
+        <button id="revealAllParties" class="secondary-btn">Reveal all parties</button>
+      </div>
+      <div class="level-tabs" role="tablist" aria-label="Government level">
+        <button class="level-tab active" data-level="all">All</button>
+        <button class="level-tab" data-level="federal">Federal</button>
+        <button class="level-tab" data-level="state">State</button>
+        <button class="level-tab" data-level="local">Local</button>
+      </div>
+      <div id="representativeGrid" class="rep-grid"></div>
+    </section>
+
+    <section id="issues" class="section-pad section-alt">
+      <div class="section-heading"><div><p class="eyebrow">ISSUE INTELLIGENCE</p><h2>Follow the issue, not the bill number.</h2><p class="section-copy">See what is moving, who can change it, how your officials acted, and what happens next.</p></div></div>
+      <div id="issueFilters" class="issue-filter-row"></div>
+      <div id="issueCards" class="issue-grid"></div>
+    </section>
+
+    <section id="meetings" class="section-pad">
+      <div class="section-heading"><div><p class="eyebrow">LOCAL GOVERNMENT</p><h2>See it before they vote on it.</h2><p class="section-copy">Upcoming hearings, board meetings, agendas, and public-comment opportunities in one place.</p></div></div>
+      <div class="meeting-controls card">
+        <label>Government body<select id="meetingBody"><option value="all">All bodies</option><option>County Commission</option><option>School Board</option><option>City Council</option><option>Planning & Zoning</option></select></label>
+        <label>Type<select id="meetingType"><option value="all">All types</option><option>Public Hearing</option><option>Meeting</option><option>Vote</option></select></label>
+        <label>Time<select id="meetingTime"><option value="all">Any time</option><option value="7">Next 7 days</option><option value="30">Next 30 days</option></select></label>
+      </div>
+      <div id="meetingList" class="meeting-list"></div>
+    </section>
+
+    <section id="match" class="section-pad match-section section-alt">
+      <div class="match-intro">
+        <p class="eyebrow">POLICY BEFORE PARTY</p>
+        <h2>Who actually represents your views?</h2>
+        <p>Answer policy questions without party labels. AFPA compares your priorities with documented voting records, sponsored legislation, and stated positions.</p>
+        <div class="formula-note"><b>Demo scoring:</b> 60% votes · 20% sponsored legislation · 20% stated policy</div>
+      </div>
+      <div class="quiz-shell card">
+        <div id="quizStart" class="quiz-start">
+          <span class="big-symbol">⚖</span>
+          <h3>Take the blind policy match</h3>
+          <p>8 questions · about 2 minutes · party labels hidden until results</p>
+          <button id="startQuiz" class="primary-btn">Start policy match</button>
+        </div>
+        <div id="quizPanel" class="hidden">
+          <div class="quiz-progress"><span id="quizProgressText">Question 1 of 8</span><div><i id="quizProgressBar"></i></div></div>
+          <div id="quizQuestion"></div>
+        </div>
+        <div id="quizResults" class="hidden"></div>
+      </div>
+    </section>
+
+    <section class="principles section-pad">
+      <div class="section-heading"><div><p class="eyebrow">HOW AFPA STAYS TRUSTWORTHY</p><h2>Evidence over interpretation.</h2></div></div>
+      <div class="principle-grid">
+        <article><span>01</span><h3>Separate fact from summary</h3><p>Every summary should link back to an official bill, vote, agenda, or public record.</p></article>
+        <article><span>02</span><h3>Show the methodology</h3><p>Policy-match scores explain which evidence contributed and how each issue was weighted.</p></article>
+        <article><span>03</span><h3>Don’t tell people how to vote</h3><p>AFPA surfaces alignment and evidence. The voter decides what matters and what to do with it.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-mark">A</span><span><strong>AFPA</strong><small>America First. Politics After.</small></span></div>
+    <p>Prototype civic intelligence platform · Alabama-first MVP</p>
+    <p class="disclaimer">Demo content is illustrative and is not a live representation of any real official’s current record.</p>
+  </footer>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
